@@ -47,7 +47,7 @@ The file holds the Argon2id parameters, a 32-byte salt, a 12-byte IV and the AES
 - A website address is trusted only when it comes from a known browser. Any app can label its own screens with a website, so inside other apps entries are matched by the app's exact package name.
 - Suggestions appear only for an app or site that has at least one saved entry. Elsewhere HoldPass only offers to save a new password.
 - While the vault is locked, the only suggestion is "Open HoldPass", and only where a saved entry exists. To know this without opening the vault, HoldPass keeps a small index of keyed hashes of each entry's site or app, made with the autofill index key. The index names no app or site, and copied off the phone it cannot be tested against guesses.
-- A login offered for saving while locked waits in memory, never on disk, for at most 10 minutes.
+- A login you save while the vault is locked is kept encrypted with a key that never leaves the phone, and moves into the vault the next time you unlock. Until then, that app or site already shows "Open HoldPass".
 - One-time codes and verification fields are never saved as passwords.
 - Blank usernames or passwords are never filled, so they cannot erase what you typed.
 - "Choose another account" fills only the entry you pick, that one time. Nothing is linked or saved, so later suggestions still come only from saved entries.
