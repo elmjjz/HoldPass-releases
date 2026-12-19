@@ -49,7 +49,7 @@
 ## التثبيت
 
 1. افتح [صفحة أحدث إصدار](https://github.com/elmjjz/HoldPass-releases/releases/latest) من هاتفك.
-2. نزّل ملف `HoldPass-v1.2.0.apk` وافتحه. إن طلب الهاتف إذنًا بالتثبيت من المتصفح فاسمح به. وإن ظهرت رسالة من Google Play Protect، فاضغط "مزيد من التفاصيل" ثم "التثبيت على أي حال".
+2. نزّل ملف `HoldPass-v1.2.1.apk` وافتحه. إن طلب الهاتف إذنًا بالتثبيت من المتصفح فاسمح به. وإن ظهرت رسالة من Google Play Protect، فاضغط "مزيد من التفاصيل" ثم "التثبيت على أي حال".
 3. افتح التطبيق، واكتب الاسم الذي تحب أن يرحّب بك به، ثم اختر رمزًا من ستة أرقام.
 4. سيعرض عليك التطبيق تفعيل الملء التلقائي مرة واحدة، ويمكنك تفعيله لاحقًا من الإعدادات.
 
@@ -96,7 +96,7 @@ The full technical design is in [SECURITY.md](https://github.com/elmjjz/HoldPass
 ### Installing
 
 1. Open the [latest release](https://github.com/elmjjz/HoldPass-releases/releases/latest) on your phone.
-2. Download `HoldPass-v1.2.0.apk` and open it. If the phone asks to allow installs from your browser, allow it. If Google Play Protect shows a warning, tap "More details", then "Install anyway".
+2. Download `HoldPass-v1.2.1.apk` and open it. If the phone asks to allow installs from your browser, allow it. If Google Play Protect shows a warning, tap "More details", then "Install anyway".
 3. Open the app, type the name you'd like to be greeted by, then choose a 6-digit PIN.
 4. The app offers once to turn on autofill. You can also do it later from Settings.
 
