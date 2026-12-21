@@ -39,7 +39,8 @@
 - **يملأ عنك تسجيل الدخول.** حين تفتح صفحة دخول، يقترح HoldPass حسابك المحفوظ فتملؤه بلمسة، ويعرض حفظ كلمة المرور الجديدة لحظة إنشائها. ولا يقترح الحساب إلا على موقعه أو تطبيقه الحقيقي، فالصفحة المقلّدة لا تحصل على شيء.
 - **يفتح بالبصمة أو الوجه.** وإن أُضيفت بصمة جديدة إلى الهاتف يتوقف هذا الخيار حتى تعيد تفعيله بنفسك.
 - **يصنع كلمات مرور قوية.** كلمات عشوائية، أو عبارات من كلمات يسهل تذكّرها، مع تقدير واضح للمدة التي يحتاجها كسرها.
-- **يرتّب حساباتك.** تصنيفات ووسوم ومفضلة وبحث سريع، ويحتفظ كل حساب بآخر خمس كلمات مرور استخدمتها له.
+- **يرتّب حساباتك.** تصنيفات يقترحها التطبيق من اسم الحساب، ووسوم ومفضلة وبحث سريع، ويحتفظ كل حساب بآخر خمس كلمات مرور استخدمتها له.
+- **يفحص كلمات مرورك.** يدلّك على الضعيفة والمكررة والقديمة منها، والفحص يجري على هاتفك وحده.
 - **يمنحك فرصة للتراجع.** ما تحذفه يبقى في سلة المهملات سبعة أيام قبل أن يُحذف نهائيًا.
 - **يحفظ نسخة احتياطية.** تصدّر الخزنة في ملف مقفل بكلمة مرور تختارها، وتستعيدها على هاتف جديد.
 - **يحميك أثناء الاستخدام.** قفل تلقائي بعد مدة تحددها، ومسح كلمة المرور المنسوخة من الحافظة، ومنع لقطات الشاشة.
@@ -49,7 +50,7 @@
 ## التثبيت
 
 1. افتح [صفحة أحدث إصدار](https://github.com/elmjjz/HoldPass-releases/releases/latest) من هاتفك.
-2. نزّل ملف `HoldPass-v1.2.1.apk` وافتحه. إن طلب الهاتف إذنًا بالتثبيت من المتصفح فاسمح به. وإن ظهرت رسالة من Google Play Protect، فاضغط "مزيد من التفاصيل" ثم "التثبيت على أي حال".
+2. نزّل ملف `HoldPass-v1.2.5.apk` وافتحه. إن طلب الهاتف إذنًا بالتثبيت من المتصفح فاسمح به. وإن ظهرت رسالة من Google Play Protect، فاضغط "مزيد من التفاصيل" ثم "التثبيت على أي حال".
 3. افتح التطبيق، واكتب الاسم الذي تحب أن يرحّب بك به، ثم اختر رمزًا من ستة أرقام.
 4. سيعرض عليك التطبيق تفعيل الملء التلقائي مرة واحدة، ويمكنك تفعيله لاحقًا من الإعدادات.
 
@@ -86,7 +87,8 @@ The full technical design is in [SECURITY.md](https://github.com/elmjjz/HoldPass
 - **Fills in your logins.** On a sign-in screen, HoldPass suggests your saved login and fills it with a tap, and offers to save new passwords as you create them. It only offers a login to the real site or app it belongs to, so a look-alike page gets nothing.
 - **Unlocks with fingerprint or face.** If a new fingerprint is added to the phone, this turns off until you turn it back on yourself.
 - **Makes strong passwords.** Random passwords or easy-to-remember passphrases, with a clear estimate of how long each would take to crack.
-- **Keeps things tidy.** Categories, tags, favorites and quick search. Each login keeps its last five passwords.
+- **Keeps things tidy.** Categories suggested from the account name, tags, favorites and quick search. Each login keeps its last five passwords.
+- **Checks your passwords.** Points out weak, reused and old ones, and the check runs on your phone only.
 - **Lets you undo.** Deleted items wait in the trash for seven days.
 - **Backs up your vault.** Export it to a file locked with a password you choose, and restore it on a new phone.
 - **Guards you while you use it.** Auto-lock after a delay you set, clipboard clearing and screenshot blocking.
@@ -96,7 +98,7 @@ The full technical design is in [SECURITY.md](https://github.com/elmjjz/HoldPass
 ### Installing
 
 1. Open the [latest release](https://github.com/elmjjz/HoldPass-releases/releases/latest) on your phone.
-2. Download `HoldPass-v1.2.1.apk` and open it. If the phone asks to allow installs from your browser, allow it. If Google Play Protect shows a warning, tap "More details", then "Install anyway".
+2. Download `HoldPass-v1.2.5.apk` and open it. If the phone asks to allow installs from your browser, allow it. If Google Play Protect shows a warning, tap "More details", then "Install anyway".
 3. Open the app, type the name you'd like to be greeted by, then choose a 6-digit PIN.
 4. The app offers once to turn on autofill. You can also do it later from Settings.
 
