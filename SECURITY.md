@@ -29,7 +29,7 @@ A million combinations would be weak against someone who copies the vault and te
 - **Unlock with fingerprint.** The system biometric prompt authorizes the biometric key, which unwraps the vault key.
 - **Change PIN.** The vault key is unwrapped with the old PIN and wrapped again with a new salt. The database is not re-encrypted.
 - **Lock.** The database is closed and the vault key is zeroed in memory.
-- **Auto-lock.** "Immediately" locks as soon as the app leaves the screen. A delay locks that long after leaving. Time away is checked again on return and before every autofill request, so a phone that slept through the timer cannot hand out logins from a vault that should be locked. The vault never locks while the app is on screen; the delay starts only when you leave it.
+- **Auto-lock.** "Immediately" locks as soon as the app leaves the screen. A delay locks that long after leaving. Time away is checked again on return and before every autofill request, so a phone that slept through the timer cannot hand out logins from a vault that should be locked. The vault never locks while the app is on screen; the delay starts only when you leave it. With "Immediately", the vault locks the moment the app leaves the screen for any reason, including when you open another app or turn the screen off.
 - **Auto-lock "Never".** The open vault key is kept wrapped by a separate device key so the vault survives app restarts. That copy is deleted on lock and whenever another setting is chosen.
 - **Wipe.** Deletes the database, the wrapped keys, the autofill index, all Keystore keys and the settings.
 
@@ -39,11 +39,12 @@ Backups are saved as `.hpass` files. Files from versions before 1.2.0 end in `.h
 
 A backup leaves the phone, so it cannot use the device key. It has its own password of at least 6 characters.
 
-The file holds the Argon2id parameters, a 32-byte salt, a 12-byte IV and the AES-256-GCM ciphertext of your categories and entries. Any change to the file makes the tag check fail, and the import is refused.
+The file holds the Argon2id parameters, a 32-byte salt, a 12-byte IV and the AES-256-GCM ciphertext of your categories and entries. Any change to the file makes the tag check fail, and the import is refused. The Argon2id settings stored in the file are checked against safe limits before anything is derived, so a tampered file cannot use up the phone's memory.
 
 ## Autofill
 
 - Websites are matched by domain. An entry for `bank.com` is offered on `bank.com` and its subdomains, and never on `bank.com.evil.net`, `mybank.com` or a page that only mentions the bank's name.
+- Sites that share a hosting address or a country suffix, such as `alice.blogspot.com` and `bob.blogspot.com`, or two names under `co.uk`, are treated as different owners, so a login saved for one is never offered on the other.
 - A website address is trusted only when it comes from a known browser. Any app can label its own screens with a website, so inside other apps entries are matched by the app's exact package name.
 - Suggestions appear only for an app or site that has at least one saved entry. Elsewhere HoldPass only offers to save a new password.
 - While the vault is locked, the only suggestion is "Open HoldPass", and only where a saved entry exists. To know this without opening the vault, HoldPass keeps a small index of keyed hashes of each entry's site or app, made with the autofill index key. The index names no app or site, and copied off the phone it cannot be tested against guesses.
@@ -60,7 +61,8 @@ The file holds the Argon2id parameters, a 32-byte salt, a 12-byte IV and the AES
 - No analytics, ads or crash reporting.
 - System backup is off, and the app's data is excluded from cloud backup and device transfer.
 - Screenshots and screen recording are blocked by default, including on the PIN screens (toggle in Settings).
-- Copied secrets are marked as sensitive and cleared after the delay you choose, unless you copied something else in the meantime. The clipboard is first replaced with an empty clip, so keyboards with a "recently copied" suggestion drop it too. A system alarm repeats the clear if the phone slept or the app was closed.
+- Copied secrets are marked as sensitive and cleared after the delay you choose. The clipboard is first replaced with an empty clip, so keyboards with a "recently copied" suggestion drop it too. An exact system alarm repeats the clear on time if the phone slept, Android paused the app in the background, or the app was closed. Only something you copied later while HoldPass is open is left in place.
+- On the account page, a password you reveal, or notes you marked as hidden, go back to dots after 7 seconds and whenever you leave the app.
 
 ## What HoldPass protects against
 
