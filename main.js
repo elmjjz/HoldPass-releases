@@ -223,7 +223,9 @@ function setNight(on) {
 }
 async function turn() {
   if (touch.classList.contains("reading")) return;
-  if (REDUCED || !document.startViewTransition) { setNight(!night); return; }
+  const next = !night;
+  remember("night", next ? "1" : "");
+  if (REDUCED || !document.startViewTransition) { setNight(next); return; }
   touch.classList.add("reading");
   await new Promise((r) => setTimeout(r, 650));
   const b = touch.querySelector("svg").getBoundingClientRect();
@@ -231,7 +233,7 @@ async function turn() {
   const y = b.top + b.height / 2;
   const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
   root.classList.add("turning");
-  const change = document.startViewTransition(() => setNight(!night));
+  const change = document.startViewTransition(() => setNight(next));
   change.ready.then(() => root.animate(
     { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
     { duration: 1100, easing: "cubic-bezier(.6, 0, .2, 1)", pseudoElement: "::view-transition-new(root)" },
@@ -240,10 +242,7 @@ async function turn() {
   root.classList.remove("turning");
   touch.classList.remove("reading");
 }
-touch.addEventListener("click", async () => {
-  await turn();
-  remember("night", night ? "1" : "");
-});
+touch.addEventListener("click", turn);
 
 const emblem = $("#emblem");
 const dots = [...emblem.querySelectorAll("button")];
@@ -285,7 +284,10 @@ listen(document);
 const readsArabic = navigator.languages.some((l) => /^ar(-|$)/i.test(l));
 lang = ["ar", "en"].includes(recall("lang")) ? recall("lang") : readsArabic ? "ar" : "en";
 render();
-if (recall("night")) setNight(true);
+setNight(root.classList.contains("night"));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+  if (recall("night") === null) setNight(e.matches);
+});
 place();
 wide.addEventListener("change", place);
 if (!REDUCED) {
