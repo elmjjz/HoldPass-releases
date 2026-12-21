@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>HoldPass: مدير كلمات مرور لأندرويد بلا حساب وبلا سحابة</title>
+<meta name="description" content="كلمات مرورك على هاتفك، ولا مكان آخر. مدير كلمات مرور لأندرويد يعمل بلا حساب وبلا سحابة.">
+<meta name="theme-color" content="#E6DDFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HoldPass">
+<meta property="og:description" content="كلمات مرورك على هاتفك، ولا مكان آخر.">
+<meta property="og:url" content="https://elmjjz.github.io/HoldPass-releases/">
+<meta property="og:image" content="https://elmjjz.github.io/HoldPass-releases/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/plex-arabic-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" type="module"></script>
+</head>
+<body data-tone="lilac">
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 256 256"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M24 0h48a16 16 0 0 1 16 16v68h80V16a16 16 0 0 1 16-16h48a16 16 0 0 1 16 16v224a16 16 0 0 1-16 16h-48a16 16 0 0 1-16-16v-68H88v68a16 16 0 0 1-16 16H24a16 16 0 0 1-16-16V16A16 16 0 0 1 24 0Zm5 128a19 19 0 1 0 38 0 19 19 0 1 0-38 0Zm80 0a19 19 0 1 0 38 0 19 19 0 1 0-38 0Zm80 0a19 19 0 1 0 38 0 19 19 0 1 0-38 0Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9v3.5M17.5 12v2.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.2 2.2m8.4 8.4 2.2 2.2m0-12.8-2.2 2.2m-8.4 8.4-2.2 2.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M4 7h16M7 12h13M12 17h8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 5.5v-.5a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5v9A1.5 1.5 0 0 0 6 15.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7L7 19l1.1-5.5L4 9.7 9.6 9Z"/></symbol>
+  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M6 6.5a9 9 0 0 1 12 0M4.5 11a7.7 7.7 0 0 1 15 0c.3 1.8.2 3.5 0 5M8 20c-1-2.3-1.3-4.5-1-7.5a5 5 0 0 1 10 0c.2 3 0 5-.5 6.5M12 21c-1.5-2.5-2.2-5-2-8.3a2 2 0 0 1 4 0c0 3 .3 5 1 6.8"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M8.5 5.5H19A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H8.5L3 12Zm3 4 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2-4.9L19.5 9.5M19.5 4.5v5h-5"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.5v4M9.5 3h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M10 13v-1.5a2 2 0 0 1 4 0V13m-5 0h6v3.5H9Z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M5 19.5h14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.5v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></symbol>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">انتقل إلى المحتوى</a>
+
+<header>
+  <a class="brand" href="#top" dir="ltr"><svg class="i" aria-hidden="true"><use href="#i-logo"/></svg>HoldPass</a>
+  <div class="tools">
+    <button type="button" id="touch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 6.5a9 9 0 0 1 12 0"/><path pathLength="1" d="M4.5 11a7.7 7.7 0 0 1 15 0c.3 1.8.2 3.5 0 5"/><path pathLength="1" d="M8 20c-1-2.3-1.3-4.5-1-7.5a5 5 0 0 1 10 0c.2 3 0 5-.5 6.5"/><path pathLength="1" d="M12 21c-1.5-2.5-2.2-5-2-8.3a2 2 0 0 1 4 0c0 3 .3 5 1 6.8"/></svg><span id="touchLabel">وضع الليل</span></button>
+    <button type="button" id="lang" lang="en">English</button>
+  </div>
+</header>
+
+<nav class="code" id="code" aria-label="أقسام الصفحة"></nav>
+
+<main id="main">
+  <div class="story" id="top">
+    <div class="stage"><div class="phone" id="phone"><div class="glass"></div></div></div>
+
+    <section class="chapter first" data-tone="lilac" data-screen="vault">
+      <div class="words">
+        <h1 data-i18n="title" data-veil>كلمات مرورك على هاتفك، ولا&nbsp;مكان&nbsp;آخر.</h1>
+        <p data-i18n="lead" data-veil>خزنة لكلمات المرور على أندرويد، بلا حساب تسجّله وبلا سحابة تُرفع إليها بياناتك.</p>
+        <a class="download" data-download href="https://github.com/elmjjz/HoldPass-releases/releases/latest"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-download-label>تحميل أحدث إصدار</span></a>
+        <p class="meta"><span data-i18n="requires">لأندرويد 8 أو أحدث.</span> <span data-meta aria-live="polite"></span></p>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="vault"></div></div></div>
+      <p class="try" data-i18n="try">الهاتف يعمل. اقفل خزنته ثم افتحها بأي ستة أرقام.</p>
+    </section>
+
+    <section class="chapter" id="pin" data-tone="ink" data-screen="lock">
+      <div class="words">
+        <h2 data-i18n="lockTitle" data-veil>التخمين لا يفتحها</h2>
+        <p data-i18n="lockBody" data-veil>بعد خمس محاولات خاطئة يتوقف الإدخال نصف دقيقة، ثم يطول الانتظار مع كل خطأ حتى يبلغ ساعة.</p>
+        <p data-i18n="lockBody2" data-veil>ونسخ ملفات الخزنة إلى جهاز آخر لا ينفع، فالمفتاح مرتبط بشريحة الأمان في هاتفك.</p>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="lock"></div></div></div>
+    </section>
+
+    <section class="chapter" id="autofill" data-tone="lavender" data-screen="fill">
+      <div class="words">
+        <h2 data-i18n="fillTitle" data-veil>يعرف الموقع من عنوانه</h2>
+        <p data-i18n="fillBody" data-veil>في موقعك الحقيقي يقترح حسابك فتملؤه بلمسة. أما الصفحة المقلّدة فلا يظهر لها شيء، مهما أتقنت الشكل.</p>
+        <div class="choice" role="group" aria-label="نوع الصفحة" id="site">
+          <button type="button" data-site="real" aria-pressed="true" data-i18n="siteReal">الموقع الحقيقي</button>
+          <button type="button" data-site="fake" aria-pressed="false" data-i18n="siteFake">الصفحة المقلّدة</button>
+        </div>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="fill"></div></div></div>
+    </section>
+
+    <section class="chapter" id="generator" data-tone="paper" data-screen="gen">
+      <div class="words">
+        <h2 data-i18n="genTitle" data-veil>كلمة مرور جديدة لكل حساب</h2>
+        <p data-i18n="genBody" data-veil>حدّد الطول والرموز، أو اختر عبارة من كلمات يسهل تذكّرها، ويخبرك التطبيق كم يستغرق كسرها.</p>
+        <p data-i18n="genTry" data-veil>المولّد في الهاتف يعمل بقواعد التطبيق نفسها. جرّبه.</p>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="gen"></div></div></div>
+    </section>
+
+    <section class="chapter" id="check" data-tone="plum" data-screen="health">
+      <div class="words">
+        <h2 data-i18n="healthTitle" data-veil>يدلّك على ما يستحق التغيير</h2>
+        <p data-i18n="healthBody" data-veil>كلمة مرور ضعيفة، أو مكررة في حسابين، أو لم تتغير منذ أكثر من سنة. يجدها الفحص على هاتفك، ولا ترسل الخزنة شيئًا إلى الخارج.</p>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="health"></div></div></div>
+    </section>
+
+    <section class="chapter" id="settings" data-tone="lilac" data-screen="set">
+      <div class="words">
+        <h2 data-i18n="setTitle" data-veil>تُقفل حين تخرج</h2>
+        <p data-i18n="setBody" data-veil>أنت تحدد متى تُقفل الخزنة ومتى تُمسح كلمة المرور المنسوخة. ونسختك الاحتياطية ملف مقفل بكلمة مرور تختارها، تحفظه حيث تشاء.</p>
+      </div>
+      <div class="phone slot"><div class="glass"><div class="screen" data-name="set"></div></div></div>
+    </section>
+  </div>
+
+  <section class="door" id="download" data-tone="ink">
+    <div class="room">
+      <div class="inside">
+        <h2 data-i18n="doorTitle">الخزنة لك وحدك</h2>
+        <a class="download" data-download href="https://github.com/elmjjz/HoldPass-releases/releases/latest"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-download-label>تحميل أحدث إصدار</span></a>
+        <p class="meta"><span data-i18n="requires">لأندرويد 8 أو أحدث.</span> <span data-meta></span></p>
+      </div>
+      <div class="leaf left" aria-hidden="true"><svg><use href="#i-logo"/></svg></div>
+      <div class="leaf right" aria-hidden="true"><svg><use href="#i-logo"/></svg></div>
+    </div>
+  </section>
+
+  <section class="after" id="install" data-tone="paper">
+    <h2 data-i18n="insTitle" data-veil>التثبيت</h2>
+    <ol>
+      <li><span data-i18n="ins1">نزّل الملف من هاتفك:</span> <a data-download href="https://github.com/elmjjz/HoldPass-releases/releases/latest"><bdi data-file>HoldPass.apk</bdi></a></li>
+      <li data-i18n="ins2">افتحه. إن طلب الهاتف إذنًا بالتثبيت من المتصفح فاسمح به.</li>
+      <li data-i18n="ins3">إن ظهرت رسالة من Google Play Protect فاضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».</li>
+      <li data-i18n="ins4">اختر رمزك من ستة أرقام، ثم فعّل الملء التلقائي حين يعرضه عليك التطبيق.</li>
+    </ol>
+  </section>
+
+  <section class="points" id="points" data-tone="plum">
+    <div class="emblem" id="emblem" dir="ltr">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <button type="button" aria-pressed="true"></button>
+      <button type="button" aria-pressed="false"></button>
+      <button type="button" aria-pressed="false"></button>
+    </div>
+    <div class="said">
+      <h2 data-i18n="ptsTitle" data-veil>وثلاث نقاط عليك أنت</h2>
+      <div class="point" aria-live="polite">
+        <h3 id="ptTitle"></h3>
+        <p id="ptBody"></p>
+      </div>
+      <p class="try" data-i18n="ptsTry">المس نقاط الشعار حتى يكتمل.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/elmjjz/HoldPass-releases/releases" data-i18n="allReleases">كل الإصدارات</a> <a href="https://github.com/elmjjz/HoldPass-releases" data-i18n="repo">المستودع على GitHub</a></p>
+  <p><span data-i18n="motto">سرّك في جيبك.</span> <span><span data-i18n="by">تطوير</span> <bdi>elmjjz</bdi></span></p>
+</footer>
+</body>
+</html>
