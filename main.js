@@ -281,7 +281,9 @@ $("#lang").addEventListener("click", () => {
 });
 listen(document);
 
-if (recall("lang") === "en") lang = "en";
+// The visitor's own choice comes first, then the browser's languages.
+const readsArabic = navigator.languages.some((l) => /^ar(-|$)/i.test(l));
+lang = ["ar", "en"].includes(recall("lang")) ? recall("lang") : readsArabic ? "ar" : "en";
 render();
 if (recall("night")) setNight(true);
 place();
